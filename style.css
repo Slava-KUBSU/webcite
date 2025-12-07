@@ -1,0 +1,172 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #e74c3c;
+    --light: #ecf0f1;
+    --dark: #2c3e50;
+    --gray: #95a5a6;
+    --success: #27ae60;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Кастомные стили поверх Bootstrap */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    padding-top: 76px; /* Для фиксированной навигации */
+}
+
+/* Шапка с видео */
+.header {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    color: white;
+}
+
+.header-video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+}
+
+.header-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Навигация */
+.navbar {
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    background: var(--dark) !important;
+    box-shadow: var(--shadow);
+}
+
+/* Карточки продуктов */
+.card {
+    transition: var(--transition);
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* Карусель отзывов */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 50px;
+    height: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+}
+
+.carousel-control-prev {
+    left: -25px;
+}
+
+.carousel-control-next {
+    right: -25px;
+}
+
+/* Стили для изображений */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+/* Ссылки в подвале */
+.hover-primary {
+    transition: var(--transition);
+}
+
+.hover-primary:hover {
+    color: var(--secondary) !important;
+    text-decoration: underline !important;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* Отзывы */
+.testimonial-text {
+    position: relative;
+    padding-left: 30px;
+}
+
+.testimonial-text i {
+    position: absolute;
+    left: 0;
+    top: -15px;
+}
+
+/* Форма */
+.form-control {
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+}
+
+/* Кнопка Fab */
+.btn-primary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .carousel-control-prev {
+        left: 10px;
+    }
+    
+    .carousel-control-next {
+        right: 10px;
+    }
+    
+    body {
+        padding-top: 56px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header {
+        min-height: 500px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+}
